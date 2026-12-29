@@ -1,0 +1,71 @@
+{
+  "name": "@anidzen/nuxt-security",
+  "version": "1.4.0",
+  "type": "module",
+  "private": false,
+  "description": "Nuxt 4 module for security headers: a per-request nonce Content-Security-Policy, framing rules, nosniff, referrer and permissions policies",
+  "license": "AGPL-3.0-only",
+  "author": "Vahe Sargsyan <w33bvGL>",
+  "homepage": "https://github.com/anidzen-labs/nuxt-security#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anidzen-labs/nuxt-security.git"
+  },
+  "bugs": "https://github.com/anidzen-labs/nuxt-security/issues",
+  "packageManager": "pnpm@11.17.0",
+  "main": "./dist/module.mjs",
+  "types": "./dist/types.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "nuxt-module-build build",
+    "prepack": "nuxt-module-build build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:e2e": "vitest run --project e2e"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1",
+    "h3": "^1.15.0"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.2.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/test-utils": "^4.5.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "nitropack": "^2.14.0",
+    "nuxt": "^4.7.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "security",
+    "csp",
+    "content-security-policy",
+    "nonce",
+    "headers"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
